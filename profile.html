@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>내 정보 및 설정</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4f425",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#222210",
+                        "content-light": "#fcfcf8",
+                        "content-dark": "#2a2a16",
+                        "text-light": "#1c1c0d",
+                        "text-dark": "#e3e3d4",
+                        "text-muted-light": "#9c9c49",
+                        "text-muted-dark": "#7d7d3a",
+                        "border-light": "#f4f4e7",
+                        "border-dark": "#3c3c26",
+                        "active-purple": "#8B5CF6",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<script>
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+<body class="bg-white dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden pb-20">
+<div class="flex-1">
+<div class="flex items-center p-4 pb-2 justify-between bg-white dark:bg-content-dark">
+<div class="flex size-12 shrink-0 items-center text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">arrow_back</span>
+</div>
+<h2 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] flex-1">내 정보</h2>
+<div class="flex size-12 shrink-0 items-center justify-end text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">more_vert</span>
+</div>
+</div>
+<div class="p-4 @container bg-white dark:bg-content-dark">
+<div class="flex w-full flex-col gap-4 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
+<div class="flex gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-20 h-20 min-h-20" data-alt="User profile picture of a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBEzjLucjjz0VYHJqrKZtFAaZZwGsXywX7TB5r3KEEgRzZ3M6mMGTDaYiLeGDmD__qd8Kpa4I3zikic-A1a7hSD38ThjhA61pZTJLOeyUdof4PEWbA5syRT2Yhq9abNHVDqXyi0aBxBfcYBJvd77KK-QRuLMBGbwzKlLgewkH2tUZZpe_y0amdZ8jrBRpQULOe6EWY0QrVI6XTUnXcKW-09js2VohHnVkMu3FOv_InmSojfv3jm1-izVqLT0NvwCFuDLyEo85PSumI");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-text-light dark:text-text-dark text-[22px] font-bold leading-tight tracking-[-0.015em]">김민준</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-base font-normal leading-normal">오늘도 좋은 하루!</p>
+</div>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-100 dark:bg-border-dark text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] w-full max-w-[480px] @[480px]:w-auto">
+<span class="truncate">프로필 편집</span>
+</button>
+</div>
+</div>
+<div class="h-px w-full bg-gray-100 dark:bg-border-dark"></div>
+<div class="@container bg-white dark:bg-content-dark">
+<div class="gap-2 px-4 grid-cols-[repeat(auto-fit,minmax(80px,_1fr))] grid">
+<div class="flex flex-col items-center gap-2 py-4 text-center">
+<div class="rounded-full bg-gray-100 dark:bg-border-dark p-3">
+<span class="material-symbols-outlined !text-xl text-text-light dark:text-text-dark">qr_code_2</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">내 QR</p>
+</div>
+<div class="flex flex-col items-center gap-2 py-4 text-center">
+<div class="rounded-full bg-gray-100 dark:bg-border-dark p-3">
+<span class="material-symbols-outlined !text-xl text-text-light dark:text-text-dark">wallet</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">결제</p>
+</div>
+<div class="flex flex-col items-center gap-2 py-4 text-center">
+<div class="rounded-full bg-gray-100 dark:bg-border-dark p-3">
+<span class="material-symbols-outlined !text-xl text-text-light dark:text-text-dark">favorite</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">즐겨찾기</p>
+</div>
+<div class="flex flex-col items-center gap-2 py-4 text-center">
+<div class="rounded-full bg-gray-100 dark:bg-border-dark p-3">
+<span class="material-symbols-outlined !text-xl text-text-light dark:text-text-dark">redeem</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">쿠폰</p>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-background-dark"></div>
+<div class="flex flex-col bg-white dark:bg-content-dark">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">계정</h3>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">account_circle</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">이메일 및 전화번호</p>
+</div>
+<div class="shrink-0 text-text-light dark:text-text-dark">
+<div class="flex size-7 items-center justify-center">
+<span class="material-symbols-outlined !text-2xl">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">lock</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">비밀번호 변경</p>
+</div>
+<div class="shrink-0 text-text-light dark:text-text-dark">
+<div class="flex size-7 items-center justify-center">
+<span class="material-symbols-outlined !text-2xl">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">logout</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">로그아웃</p>
+</div>
+<div class="shrink-0 text-text-light dark:text-text-dark">
+<div class="flex size-7 items-center justify-center">
+<span class="material-symbols-outlined !text-2xl">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-background-dark"></div>
+<div class="flex flex-col bg-white dark:bg-content-dark">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">일반</h3>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">notifications</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">알림</p>
+</div>
+<div class="shrink-0 text-text-light dark:text-text-dark">
+<div class="flex size-7 items-center justify-center">
+<span class="material-symbols-outlined !text-2xl">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">palette</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">화면 및 테마</p>
+</div>
+<div class="shrink-0 text-text-light dark:text-text-dark">
+<div class="flex size-7 items-center justify-center">
+<span class="material-symbols-outlined !text-2xl">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">security</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">개인정보 보호</p>
+</div>
+<div class="shrink-0 text-text-light dark:text-text-dark">
+<div class="flex size-7 items-center justify-center">
+<span class="material-symbols-outlined !text-2xl">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">dark_mode</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">다크 모드</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex cursor-pointer items-center" for="dark-mode-toggle">
+<input class="peer sr-only" id="dark-mode-toggle" type="checkbox" value=""/>
+<div class="peer h-6 w-11 rounded-full bg-gray-200 dark:bg-border-dark after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-full peer-checked:after:border-white rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-background-dark"></div>
+<div class="flex flex-col bg-white dark:bg-content-dark pb-4">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">지원</h3>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">campaign</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">공지사항</p>
+</div>
+<div class="shrink-0 text-text-light dark:text-text-dark">
+<div class="flex size-7 items-center justify-center">
+<span class="material-symbols-outlined !text-2xl">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">help_center</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">고객센터/도움말</p>
+</div>
+<div class="shrink-0 text-text-light dark:text-text-dark">
+<div class="flex size-7 items-center justify-center">
+<span class="material-symbols-outlined !text-2xl">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-border-dark shrink-0 size-10 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined !text-2xl">info</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">앱 버전</p>
+</div>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">v 1.0.0</p>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 z-50 flex h-20 border-t border-gray-100 bg-white dark:border-border-dark dark:bg-content-dark">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-text-muted-light dark:text-text-muted-dark" href="friends.html">
+<span class="material-symbols-outlined !text-2xl">person</span>
+<span class="text-xs font-medium">친구리스트</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-text-muted-light dark:text-text-muted-dark" href="chat.html">
+<span class="material-symbols-outlined !text-2xl">chat_bubble</span>
+<span class="text-xs font-medium">채팅방</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-text-muted-light dark:text-text-muted-dark" href="map.html">
+<span class="material-symbols-outlined !text-2xl">map</span>
+<span class="text-xs font-medium">지도맵</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-active-purple" href="profile.html">
+<span class="material-symbols-outlined !text-2xl">account_circle</span>
+<span class="text-xs font-medium">내정보</span>
+</a>
+</div>
+</div>
+<script src="js/darkmode.js"></script>
+</body></html>

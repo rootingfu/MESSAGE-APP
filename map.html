@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Location Sharing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#FEE500",
+              "background-light": "#f8f8f5",
+              "background-dark": "#222210",
+              "purple-active": "#8b5cf6"
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "Noto Sans KR", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <script>
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-white group/design-root overflow-x-hidden">
+<div class="relative flex-1 flex flex-col h-full pb-24">
+<div class="absolute top-0 left-0 right-0 z-10 p-4">
+<div class="flex items-center justify-between">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/90 dark:bg-black/70 backdrop-blur-sm shadow-md">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">arrow_back</span>
+</button>
+<div class="flex-1 text-center">
+<h2 class="text-gray-800 dark:text-gray-200 text-lg font-bold leading-tight tracking-[-0.015em] bg-white/90 dark:bg-black/70 backdrop-blur-sm py-2 px-6 rounded-full inline-block shadow-md">위치 공유</h2>
+</div>
+<div class="w-10"></div>
+</div>
+</div>
+<div class="@container flex flex-col h-full flex-1">
+<div class="flex flex-1 flex-col">
+<div class="bg-cover bg-center flex min-h-[320px] flex-1 flex-col justify-between" data-alt="A stylized map of a city area showing streets and buildings." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVAtoTVjoiv6IpIkTvS9eYmVgTiuBTGvVJE6hhVoXr2FHCbUSPL7SM0NT50jSIjpmeY5BBRUWO7KCKsb6M2mGG4CGeP2_o-aiqdMnV5kam1JMxNjWXXMPxgEREdxdsDsghh3xZMcyPYlRXnACyW2sVPe2kQjnAl-xl0y7-N1a4bYN8RCo2GQDuhe03oKdjf_Yfg2qnXGnLKYsaaElR1tjL4qHOVxTR06T4_9koGsgnUhZZxjLYuSc7XmvZv8qsatpBOXKJ2FT8zvw");'>
+<div class="p-4 pt-20">
+<label class="flex flex-col min-w-40 h-12 shadow-lg">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-500 flex border-none bg-white dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-gray-800 dark:text-gray-200 focus:outline-0 focus:ring-0 border-none bg-white dark:bg-gray-800 focus:border-none h-full placeholder:text-gray-500 dark:placeholder:text-gray-400 px-4 pl-2 text-base font-normal leading-normal" placeholder="장소 검색" value=""/>
+</div>
+</label>
+</div>
+<div class="absolute top-1/2 left-1/4">
+<img class="h-12 w-12 rounded-full border-2 border-white shadow-lg" data-alt="Profile picture of a friend on the map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPMIIn9BCQD5bnI42ZE6FAy6fwQE22vwr10wGwcFl1wKdjrXTrn1mFBJS7H_NnwM8pxYIm5phnvKFOSFMQf4lJQsZxQckhL--pWx0SXTwSZ-uTYYn1muPue6WhBJnQNIP47jZtJUymS260B6j400EfRAwq71ODcawmuJsH2HAbXNCAUj2AavEb-Uli6EqtBazCUk94bNNW2wu9A_M1ZFqVSKNWC_useeWW3dDnVB6rMpwZBnyy9VM5wonhtf5qrYTFdr15uB_WMnY"/>
+</div>
+<div class="absolute top-2/3 left-2/3">
+<img class="h-14 w-14 rounded-full border-4 border-primary shadow-lg" data-alt="Profile picture of another friend on the map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpAQ8NCD6Pz1PAs3iEs1TlEMrxDofqzuwkWHV7VggQld7ySbHAK3fdHVfXJtWSIrmJXcwSLpeywU34UL0NvBQ_XtquDfuv4ZuYNx09_hFujMsNyeWzQgn_gJGg3XW67zw5aGj-xRzXPb4b7S7g_PQDF7njFXks2F22PnjMmv79V-zhX3ZKCWNGWekT3TvycWto5oDU-KqIVWQwLISfUnMwWIKK2_dKoN7LqdbmqycTdjKKt8epqwG9ujURjgHe3Qd8IwL_35xBJrY"/>
+</div>
+<div class="absolute top-1/3 right-1/4">
+<img class="h-12 w-12 rounded-full border-2 border-white shadow-lg" data-alt="Profile picture of a third friend on the map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAhlFafkqZ1914i727zYxFJpjsE8HHslye8jj-01_hDwjvDF6JsXG1zsU88J8TuRfaAz9Yjv9PtcOXPmiBPlqxn5uj8K_guCiw-kJToiP5TNwkLVLx8nEmHWX9tuQ8BcjAUdXyoZViXUQdvcDUP2eiBp6H4UNGfs4smCQYaI2n78WwWiqgk0RX2Q8-KsFFmp6Y_H-LFXaP8J7_CyvFeAPmLCI3xECyfG9eriYL_t6QMIQOpD7uDGDbbgCVsaBkuYSFkeUN_hvQWsg"/>
+</div>
+<div class="flex flex-col items-end gap-3 p-4">
+<div class="flex flex-col gap-0.5 shadow-lg rounded-xl">
+<button class="flex size-10 items-center justify-center rounded-t-xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">add</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-b-xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">remove</span>
+</button>
+</div>
+<button class="flex size-10 items-center justify-center rounded-xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-lg">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">my_location</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-24 left-0 w-full z-20">
+<div class="flex flex-col items-stretch bg-white dark:bg-gray-800 rounded-t-2xl shadow-[0_-4px_12px_rgba(0,0,0,0.1)]">
+<div class="flex h-5 w-full items-center justify-center pt-3">
+<div class="h-1 w-9 rounded-full bg-gray-200 dark:bg-gray-600"></div>
+</div>
+<div class="p-5 pb-6">
+<h3 class="text-gray-800 dark:text-gray-200 tracking-light text-xl font-bold leading-tight text-left pb-1">친구들과 위치를 공유해보세요</h3>
+<p class="text-gray-500 dark:text-gray-400 text-sm pb-4">현재 3명의 친구가 위치를 공유 중입니다</p>
+<div class="flex items-center space-x-2 pb-5">
+<div class="flex -space-x-3">
+<img class="h-8 w-8 rounded-full border-2 border-white dark:border-gray-800" data-alt="Friend's profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKi0TCKuad6ZN2UFvzWwRV7GYgHCXZbFF42ibMwAZnpp9S8FxrZ83xgJNQvqnDfGWJGTRMe9MEnFpgU8AmEXdsAe2PfVXYmekPst-x8oUDpzsDyenxMvUIln2Unfciqd3vO2tiVFmmGzB_Ehs4pPtEBsetCtD8SO5ZmTR3s_QUd6_FbO_52yyVJfqIvxW13OSecwIlYbh2TfyHhk128P2Woe2Qe_p8Y9_iirFmDBmP3m0qerY3kPZrz1QJQVjCLaOjt_La8j56fV8"/>
+<img class="h-8 w-8 rounded-full border-2 border-white dark:border-gray-800" data-alt="Friend's profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCjZhLDGwca9DLUIT1aFsmRTOPtqC5X9ePLt5stuC4XkmejmktTJhPsc_1ShZMgbD95uZJVwV55WYUeA_27oKrvEyZt3FL3vGQT4IGX6-ZlUG7oZeZ-IXfOLSsFvAAn4JLBl2uottruQOHagfYTWhs2J5AdzhQQGEx_rlVd7G4fS744Ly-SJhFg95zirxe-MSutRbfLGsIAg640cZXHPIKkclZOsnNk2WYgPjSv-GPmhZWcx2jqSqAnUqbQOnZ15hVvsN-34ZfdB4"/>
+<img class="h-8 w-8 rounded-full border-2 border-white dark:border-gray-800" data-alt="Friend's profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxMTTNmAGsGpd7PB8VWPQ74oJ1GKm6fgFJxTxQ3tzgMYWOipISgYss-CzcaNsGVh42Zot03dReftUF-ak8dTTYOeeziMu3ByoEAcKcx6D_-dEgHg6AwiQulmGUlBKCohFDp4vXkArIJDQnhM2sl7cidwx0UaWUCoNTS_-NfW_8gVtbtJl96OyUz27kZzzImEEmDGez734PHbhaSUCC54A-CQFWpDBquXTZA_J3C6eflnCSBVTidT0JZCPcNlczdjxcp5JJFJhL-R8"/>
+</div>
+<span class="text-gray-500 dark:text-gray-400 text-sm font-medium">김민준님 외 2명</span>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 bg-primary text-gray-800 text-base font-bold leading-normal tracking-[0.015em] min-w-0 px-2 gap-2">
+<span class="material-symbols-outlined">location_on</span>
+<span>내 위치 공유하기</span>
+</button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full z-30">
+<div class="flex justify-around items-center h-24 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+<a class="flex flex-col items-center justify-center w-1/4 text-gray-500 dark:text-gray-400" href="friends.html">
+<span class="material-symbols-outlined text-3xl">group</span>
+<span class="text-xs font-medium">친구리스트</span>
+</a>
+<a class="flex flex-col items-center justify-center w-1/4 text-gray-500 dark:text-gray-400" href="chat.html">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+<span class="text-xs font-medium">채팅방</span>
+</a>
+<a class="flex flex-col items-center justify-center w-1/4 text-purple-active dark:text-purple-active" href="map.html">
+<span class="material-symbols-outlined text-3xl">map</span>
+<span class="text-xs font-bold">지도맵</span>
+</a>
+<a class="flex flex-col items-center justify-center w-1/4 text-gray-500 dark:text-gray-400" href="profile.html">
+<span class="material-symbols-outlined text-3xl">person</span>
+<span class="text-xs font-medium">내정보</span>
+</a>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>채팅 목록</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#5B96F7",
+              "accent": "#FF6B6B",
+              "background-light": "#FFFFFF",
+              "background-dark": "#121212",
+              "text-light-primary": "#1E1E1E",
+              "text-light-secondary": "#6b7280",
+              "text-dark-primary": "#E0E0E0",
+              "text-dark-secondary": "#9E9E9E",
+              "border-light": "#E5E7EB",
+              "border-dark": "#374151"
+            },
+            fontFamily: {
+              "display": ["Noto Sans KR", "Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <script>
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm p-4 justify-between border-b border-border-light dark:border-border-dark">
+<h1 class="text-text-light-primary dark:text-dark-primary text-2xl font-bold">채팅</h1>
+<div class="flex items-center gap-2">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 text-text-light-primary dark:text-dark-primary">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 text-text-light-primary dark:text-dark-primary">
+<span class="material-symbols-outlined text-2xl">chat_add_on</span>
+</button>
+</div>
+</div>
+<main class="flex-1 overflow-y-auto pb-20">
+<div class="flex items-center gap-4 bg-primary/10 dark:bg-primary/20 px-4 min-h-[72px] py-3 justify-between">
+<div class="flex items-center gap-4 w-full">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl h-14 w-14" data-alt="Profile picture of Design Team" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA-7V4dw_e-QPVNtLoieiQpRsHx5HjfAFYYrmLBsLg7aor-1H6-G-CAzH3EfQLA7gkJsawRfOsy0pmoYiZjxKn0mj6OdH8go3rhEpD2pcAJ9Rs_pNTVBQQz1bxsZkW3LyPS39cUcdxp9GssRVMP2QjDXCmqqlBlgYdmX4iCjLuw2gG9j0MXJSp9ewfax2myde0JecvlCk94xv8rMd5N7cZzw-8Qo-477KvTxld693hCbN2vYOuYOxTOmz0rmLK6Oz7zQBb6JcxxyLE");'></div>
+</div>
+<div class="flex flex-col justify-center flex-grow overflow-hidden">
+<div class="flex items-center gap-2">
+<p class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-normal truncate">디자인 팀 프로젝트 📌</p>
+</div>
+<p class="text-text-light-secondary dark:text-dark-secondary text-sm font-normal leading-normal truncate">네, 확인하고 바로 공유 드릴게요!</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1.5">
+<p class="text-text-light-secondary dark:text-dark-secondary text-xs font-normal leading-normal">오후 2:45</p>
+<div class="flex size-6 items-center justify-center rounded-full bg-accent text-white text-xs font-bold"><span>3</span></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 min-h-[72px] py-3 justify-between">
+<div class="flex items-center gap-4 w-full">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl h-14 w-14" data-alt="Profile picture of Jane Doe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0CJQBdzhI7KErm2LTcxxMuysMEfsvMelXKAlburDgbt9lpSzTBz7NAIL2PHlSC_WnutBE1enQGXipxEQvw0gcHPWQSyS-OOPMPEbNh8ifjrpGnkQy7aomlmt47jgXKy6Rambo0xZ-bewQ3UXpo-cQnopglC9JCOsU8DwH8ZSZwXmLQANu67JjqWJtAmLHx8o1hOdKvxvRvYgw45Q6z58Zr5GQf7qfpujjZ8n8zxvpHLO2xOhdH8MrJWw-PYRdDbHwb3Lul9Z3KAE");'></div>
+</div>
+<div class="flex flex-col justify-center flex-grow overflow-hidden">
+<p class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-normal truncate">김민지</p>
+<p class="text-text-light-secondary dark:text-dark-secondary text-sm font-normal leading-normal truncate">내일 뵐게요! 👋</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1.5">
+<p class="text-text-light-secondary dark:text-dark-secondary text-xs font-normal leading-normal">오후 1:10</p>
+<div class="flex size-6 items-center justify-center rounded-full bg-accent text-white text-xs font-bold"><span>1</span></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 min-h-[72px] py-3 justify-between">
+<div class="flex items-center gap-4 w-full">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl h-14 w-14" data-alt="Profile picture of a group chat named Lunch Group" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAZ3MmVst0NxYUfc0vWz-UVaLg7hCxW9Z0r8PJBsnRxrtAvsdwUnfAp3lmI52O5ONYifLqXLYWZ0olVYM16ADEKaD2C3SF6laflqrJEDwObFdhLZim6IJy_hzOs9yzBGpMxeI6iHS6ow5xgvkTNsWgIsNacNlPZz0FAxjqLmBhYsj4ExiRXgs-8krDgv3kjwhXUVuiebwp6HHR_zC7NNf_Lru8Uxt5xdrNcHb-mPnpNjpqJM302CydaKTnGdNYEyI6DTU3uFlnXl4");'></div>
+</div>
+<div class="flex flex-col justify-center flex-grow overflow-hidden">
+<div class="flex items-center gap-2">
+<p class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-normal truncate">점심 메뉴 고민방 🍔</p>
+<span class="text-text-light-secondary dark:text-dark-secondary text-sm font-medium">4</span>
+</div>
+<p class="text-text-light-secondary dark:text-dark-secondary text-sm font-normal leading-normal truncate">오늘 점심 뭐 먹을까요?</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1.5">
+<p class="text-text-light-secondary dark:text-dark-secondary text-xs font-normal leading-normal">오전 11:58</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 min-h-[72px] py-3 justify-between">
+<div class="flex items-center gap-4 w-full">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl h-14 w-14" data-alt="Profile picture of John Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxmBwO3HKCSZ2tYPtEefJKStUWbWzOq4hQ18gDHzAOsiFTmDUh2R9IpvNbvxPJALlnsHHfRbiAOJv6qHX0i6K9DFzbaYZQZ8Axlpxp6C4_VUBpCmoVaLcKED2d0Ftya_1GqETL7LGlVLdT4wY5j_vtNZ6OJQkmh_ETfEtpB2kr90NYb-jIWEABVSRIriPzTIrfo1YTCYpDvqLVacluxkMOgeg4RtheT6hGMpkPk0wo6-N7mnzpDBFnoDc3Fdq15x2cH-IsbwdXAKA");'></div>
+</div>
+<div class="flex flex-col justify-center flex-grow overflow-hidden">
+<p class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-normal truncate">박서준</p>
+<p class="text-text-light-secondary dark:text-dark-secondary text-sm font-normal leading-normal truncate">사진</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1.5">
+<p class="text-text-light-secondary dark:text-dark-secondary text-xs font-normal leading-normal">어제</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 min-h-[72px] py-3 justify-between">
+<div class="flex items-center gap-4 w-full">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl h-14 w-14" data-alt="Profile picture for a group chat" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOKY9a8RbjigkTCj_o4f85AncQPQWS0rqKeHGui5-zfispF1dmjtqWtvZPOlZTJ32Tx6QdL6hG9YeQf1GdtdS2KdUBt434GBCjG3w8uDcossXy2Ar8krBJLjGOC2pY0iYsM5rjslsZZcYTbFYVEyWDeXFvkJJ1HlIpNiX-exjq52ZbGXe3D0QbBx7rQAJNDOrFHZr6sKzhT4oNQxHUmV4UkRgt4ccUGTjIjoG69qCMwf_swZtI-LYHG9sth8yt4ARiYjyT4IkPlc4");'></div>
+</div>
+<div class="flex flex-col justify-center flex-grow overflow-hidden">
+<div class="flex items-center gap-2">
+<p class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-normal truncate">사이드 프로젝트 멤버</p>
+<span class="text-text-light-secondary dark:text-dark-secondary text-sm font-medium">6</span>
+</div>
+<p class="text-text-light-secondary dark:text-dark-secondary text-sm font-normal leading-normal truncate">이재훈: 다음 주 회의 일정 투표 부탁드립니다.</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1.5">
+<p class="text-text-light-secondary dark:text-dark-secondary text-xs font-normal leading-normal">어제</p>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 z-10 grid grid-cols-4 items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm border-t border-border-light dark:border-border-dark">
+<a class="flex flex-col items-center justify-center p-3 text-text-light-secondary dark:text-dark-secondary" href="friends.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs font-medium">친구리스트</span>
+</a>
+<a class="flex flex-col items-center justify-center p-3 text-violet-600 dark:text-violet-500" href="chat.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="text-xs font-bold">채팅방</span>
+</a>
+<a class="flex flex-col items-center justify-center p-3 text-text-light-secondary dark:text-dark-secondary" href="map.html">
+<span class="material-symbols-outlined">map</span>
+<span class="text-xs font-medium">지도맵</span>
+</a>
+<a class="flex flex-col items-center justify-center p-3 text-text-light-secondary dark:text-dark-secondary" href="profile.html">
+<span class="material-symbols-outlined">person_pin</span>
+<span class="text-xs font-medium">내정보</span>
+</a>
+</div>
+</div>
+</body></html>
